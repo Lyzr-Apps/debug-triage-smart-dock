@@ -1,0 +1,68 @@
+{
+  "agent_name": "Deep Dive Analyst Agent",
+  "agent_id": "6985703e2237a2c55706af60",
+  "agent_purpose": "root_cause_investigation",
+  "description": "Conducts root cause investigation by analyzing code and error patterns",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "probable_root_cause": "string",
+      "affected_files": [
+        "string"
+      ],
+      "suggested_fixes": [
+        "string"
+      ],
+      "code_references": [
+        {
+          "file": "string",
+          "line": "number",
+          "snippet": "string"
+        }
+      ],
+      "confidence_level": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "probable_root_cause": "The issue likely arises from an incorrect API endpoint being used in the fetchData function, resulting in a 404 error.",
+      "affected_files": [
+        "apiService.js",
+        "appComponent.jsx"
+      ],
+      "suggested_fixes": [
+        "Update the fetchData function to use the correct API endpoint.",
+        "Add error handling to the fetchData function to manage 404 errors more gracefully."
+      ],
+      "code_references": [
+        {
+          "file": "src/services/apiService.js",
+          "line": 42,
+          "snippet": "fetch('https://api.example.com/incorrect-endpoint')"
+        },
+        {
+          "file": "src/components/appComponent.jsx",
+          "line": 123,
+          "snippet": "handleFetchError(error)"
+        }
+      ],
+      "confidence_level": "high"
+    },
+    "metadata": {
+      "agent_name": "Deep Dive Analyst Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T04:41:43.768728",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "I attempted to access the source code of `FileUploadHandler.java` to investigate the OutOfMemoryError but encountered an authentication issue with the GitHub repository. To proceed, could you provide the content of `FileUploadHandler.java` or grant access to the repository? Additionally, do you have more details about where the code repository is hosted?"
+  },
+  "test_passed": false
+}

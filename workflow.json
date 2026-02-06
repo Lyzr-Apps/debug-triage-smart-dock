@@ -1,0 +1,97 @@
+{
+  "workflow_name": "Bug Triage & Debugging Assistant",
+  "workflow_pattern": "Manager-Subagent with Independent Agent (Hybrid)",
+  "description": "A comprehensive Bug Triage & Debugging Assistant that automates the analysis of incoming GitHub bug reports through a three-stage diagnostic workflow",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Bug Report Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "bug_triage_coordinator",
+      "type": "Agent",
+      "label": "Bug Triage Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6985707af5dba64760ed7e87",
+      "agent_role": "Bug Triage Workflow Manager"
+    },
+    {
+      "id": "initial_triage_agent",
+      "type": "Agent",
+      "label": "Initial Triage Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985702436d36472c112ac07",
+      "agent_role": "Bug Severity and Impact Assessor"
+    },
+    {
+      "id": "deep_dive_analyst_agent",
+      "type": "Agent",
+      "label": "Deep Dive Analyst Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985703e2237a2c55706af60",
+      "agent_role": "Root Cause Investigator"
+    },
+    {
+      "id": "pattern_recognition_agent",
+      "type": "Agent",
+      "label": "Pattern Recognition Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69857052382ef8715224cef4",
+      "agent_role": "Historical Bug Pattern Analyzer"
+    },
+    {
+      "id": "documentation_validator_agent",
+      "type": "Agent",
+      "label": "Documentation Validator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985706349f279d47448a55f",
+      "agent_role": "Solution Documentation Validator"
+    },
+    {
+      "id": "team_router_agent",
+      "type": "Agent",
+      "label": "Team Router Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698570902237a2c55706af61",
+      "agent_role": "Bug Assignment and Routing Specialist"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Triage Complete",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "bug_triage_coordinator"
+    },
+    {
+      "source": "bug_triage_coordinator",
+      "target": "initial_triage_agent"
+    },
+    {
+      "source": "bug_triage_coordinator",
+      "target": "deep_dive_analyst_agent"
+    },
+    {
+      "source": "bug_triage_coordinator",
+      "target": "pattern_recognition_agent"
+    },
+    {
+      "source": "bug_triage_coordinator",
+      "target": "documentation_validator_agent"
+    },
+    {
+      "source": "bug_triage_coordinator",
+      "target": "team_router_agent"
+    },
+    {
+      "source": "team_router_agent",
+      "target": "output_node"
+    }
+  ]
+}

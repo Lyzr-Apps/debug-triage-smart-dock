@@ -1,0 +1,93 @@
+{
+  "agent_name": "Documentation Validator Agent",
+  "agent_id": "6985706349f279d47448a55f",
+  "agent_purpose": "solution_validation",
+  "description": "Validates proposed solutions against documentation and best practices",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "validation_status": "string",
+      "relevant_docs": [
+        {
+          "title": "string",
+          "url": "string",
+          "relevance": "string"
+        }
+      ],
+      "known_workarounds": [
+        "string"
+      ],
+      "documentation_gaps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "validation_status": "validated",
+      "relevant_docs": [
+        {
+          "title": "Best Practices for File Handling in Applications",
+          "url": "https://example.com/docs/file-handling-best-practices",
+          "relevance": "This document provides guidelines on how to handle file uploads efficiently, including the use of streaming to manage large file uploads."
+        },
+        {
+          "title": "Memory Management Guidelines",
+          "url": "https://example.com/docs/memory-management",
+          "relevance": "This document elaborates on best practices for optimizing memory usage, including recommendations for adjusting heap memory allocation."
+        }
+      ],
+      "known_workarounds": [
+        "Use chunked file uploads to reduce memory usage.",
+        "Implement background processing to handle large uploads."
+      ],
+      "documentation_gaps": [
+        "Specific use cases for heap memory allocation in file uploading scenarios.",
+        "Detailed streaming implementation examples in high-load environments."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Documentation Validator Agent",
+      "timestamp": "2023-11-04T16:21:12Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T04:42:00.503294",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "validation_status": "validated",
+      "relevant_docs": [
+        {
+          "title": "Best Practices for File Handling in Applications",
+          "url": "https://example.com/docs/file-handling-best-practices",
+          "relevance": "This document provides guidelines on how to handle file uploads efficiently, including the use of streaming to manage large file uploads."
+        },
+        {
+          "title": "Memory Management Guidelines",
+          "url": "https://example.com/docs/memory-management",
+          "relevance": "This document elaborates on best practices for optimizing memory usage, including recommendations for adjusting heap memory allocation."
+        }
+      ],
+      "known_workarounds": [
+        "Use chunked file uploads to reduce memory usage.",
+        "Implement background processing to handle large uploads."
+      ],
+      "documentation_gaps": [
+        "Specific use cases for heap memory allocation in file uploading scenarios.",
+        "Detailed streaming implementation examples in high-load environments."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Documentation Validator Agent",
+      "timestamp": "2023-11-04T16:21:12Z"
+    }
+  },
+  "test_passed": true
+}

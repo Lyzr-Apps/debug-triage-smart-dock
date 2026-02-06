@@ -1,0 +1,65 @@
+{
+  "agent_name": "Bug Triage Coordinator",
+  "agent_id": "6985707af5dba64760ed7e87",
+  "agent_purpose": "bug_triage_coordination",
+  "description": "Orchestrates bug triage workflow and generates multi-format reports",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "severity_level": "string",
+      "impact_scope": "string",
+      "executive_summary": "string",
+      "technical_analysis": "string",
+      "action_items": [
+        "string"
+      ],
+      "similar_bugs": [
+        {
+          "issue": "number",
+          "title": "string",
+          "resolution": "string"
+        }
+      ],
+      "escalation_required": "boolean",
+      "escalation_reason": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "severity_level": "high",
+      "impact_scope": "Affects payment processing for all users, causing significant transaction delays.",
+      "executive_summary": "A critical issue affecting the payment gateway has been detected, impacting transaction processing across the platform. Immediate attention required to avoid revenue loss.",
+      "technical_analysis": "Root cause identified in the PaymentProcessing.java file, line 235. The bug is related to an incorrect API call to a third-party service, resulting in a timeout.",
+      "action_items": [
+        "Prioritize hotfix development for PaymentProcessing.java",
+        "Coordinate with third-party API providers for immediate resolution",
+        "Conduct a full regression test following the fix"
+      ],
+      "similar_bugs": [
+        {
+          "issue": 101,
+          "title": "Timeout in Payment Processing Service",
+          "resolution": "Updated API call to asynchronous model"
+        }
+      ],
+      "escalation_required": true,
+      "escalation_reason": "High impact on user transactions and potential financial losses necessitates immediate leadership involvement."
+    },
+    "metadata": {
+      "agent_name": "Bug Triage Coordinator",
+      "timestamp": "2023-10-10T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T04:42:20.735730",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "I have aggregated the findings from the four sub-agents into a comprehensive bug triage report.\n\n```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"severity_level\": \"critical\",\n    \"impact_scope\": \"The bug affects over 500 users in a production environment, causing application crashes during file uploads over 10MB due to OutOfMemoryError in FileUploadHandler.\",\n    \"executive_summary\": \"The application is experiencing crashes during file uploads over 10MB, affecting approximately 500 users. This critical issue is caused by OutOfMemoryError in the FileUploadHandler, disrupting service and risking data loss.\",\n    \"technical_analysis\": \"The severity is determined to be critical due to remote application crashes without available workarounds. Technical root cause analysis was inconclusive due to code access issues, but initial suspicion points toward insufficient memory allocation during file handling. Suggested mitigation includes adjusting heap size and refactoring FileUploadHandler for streaming uploads.\",\n    \"action_items\": [\n      \"Adjust heap size settings in production configuration\",\n      \"Refactor FileUploadHandler to support streaming large files\",\n      \"Review and implement known workarounds for OutOfMemoryError\",\n      \"Access and analyze FileUploadHandler.java code for deeper root cause analysis\"\n    ],\n    \"similar_bugs\": [],\n    \"escalation_required\": true,\n    \"escalation_reason\": \"Unable to conduct deep root cause analysis due to code access restrictions. Requires human intervention to provide necessary code access.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Bug Triage Coordinator\",\n    \"timestamp\": \"2023-10-04T17:15:00Z\"\n  }\n}\n```\n\n### Key Findings:\n- **Severity Level**: The issue is marked as critical.\n- **Impact Scope**: Broad impact is confirmed with 500+ users affected.\n- **Technical Details**: OutOfMemoryError during file uploads; further analysis of `FileUploadHandler` has been impeded by access issues.\n- **Action Items**: Include configuration changes and code refactoring to support streaming, alongside seeking further code access.\n- **Documentation**: Gap in handling of large-file uploads identified and requires updates.\n\n**Human Escalation**: Immediate intervention is needed for code access to facilitate further analysis and validation of root cause."
+  },
+  "test_passed": false
+}

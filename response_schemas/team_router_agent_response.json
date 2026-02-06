@@ -1,0 +1,39 @@
+{
+  "agent_name": "Team Router Agent",
+  "agent_id": "698570902237a2c55706af61",
+  "agent_purpose": "bug_assignment_routing",
+  "description": "Routes bugs to team members and manages GitHub issue assignments",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "assigned_to": "string",
+      "expertise_match_score": "number",
+      "assignment_rationale": "string",
+      "github_issue_updated": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "assigned_to": "team member name or username",
+      "expertise_match_score": 0.85,
+      "assignment_rationale": "detailed reason for assignment",
+      "github_issue_updated": true
+    },
+    "metadata": {
+      "agent_name": "Team Router Agent",
+      "timestamp": "ISO timestamp"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T04:42:34.956332",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "It seems there was an error due to the lack of a connected GitHub account, which prevented updating the issue and creating a comment. Here's how you can proceed manually:\n\n### Assignment Details:\n- **Assigned to**: Jane Doe\n- **Expertise Match Score**: 0.95\n- **Assignment Rationale**: Jane Doe is highly experienced in Java backend development and has handled file upload issues in the past. She is well-equipped to address the OutOfMemoryError by optimizing heap memory configuration.\n\n### Steps to Manually Update GitHub Issue:\n1. **Update the Issue Assignee**: Assign the issue to Jane Doe in your GitHub repository.\n2. **Add Labels**: Add the labels \"bug\", \"high\", \"Java\", \"backend\", and \"file-handling\" to the issue.\n3. **Comment on the Issue**: Add a comment with the following content:\n   ```markdown\n   The issue has been assigned to Jane Doe due to her extensive expertise in Java backend development and her prior experience in handling file upload-related problems. The identified root cause suggests a need for optimization of heap memory configuration, a domain where Jane has demonstrated proficiency.\n\n   **Triage Summary**: \n   - **Severity**: High\n   - **Component**: FileUploadHandler\n   - **Probable Cause**: Insufficient heap memory\n\n   Please prioritize accordingly and update with your findings.\n   ```\n\nIf you need further assistance in connecting your GitHub account or if there are additional tasks I can help with, please let me know!"
+  },
+  "test_passed": false
+}

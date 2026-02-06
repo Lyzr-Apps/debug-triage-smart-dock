@@ -1,0 +1,74 @@
+{
+  "workflow_name": "Bug Triage & Debugging Assistant",
+  "workflow_pattern": "Manager-Subagent with Independent Agent (Hybrid)",
+  "created_at": "2026-02-06",
+  "agents": [
+    {
+      "name": "Initial Triage Agent",
+      "agent_id": "6985702436d36472c112ac07",
+      "role": "Bug Severity and Impact Assessor",
+      "type": "sub-agent",
+      "parent": "Bug Triage Coordinator"
+    },
+    {
+      "name": "Deep Dive Analyst Agent",
+      "agent_id": "6985703e2237a2c55706af60",
+      "role": "Root Cause Investigator",
+      "type": "sub-agent",
+      "parent": "Bug Triage Coordinator"
+    },
+    {
+      "name": "Pattern Recognition Agent",
+      "agent_id": "69857052382ef8715224cef4",
+      "role": "Historical Bug Pattern Analyzer",
+      "type": "sub-agent",
+      "parent": "Bug Triage Coordinator"
+    },
+    {
+      "name": "Documentation Validator Agent",
+      "agent_id": "6985706349f279d47448a55f",
+      "role": "Solution Documentation Validator",
+      "type": "sub-agent",
+      "parent": "Bug Triage Coordinator"
+    },
+    {
+      "name": "Bug Triage Coordinator",
+      "agent_id": "6985707af5dba64760ed7e87",
+      "role": "Bug Triage Workflow Manager",
+      "type": "manager",
+      "managed_agents": [
+        "6985702436d36472c112ac07",
+        "6985703e2237a2c55706af60",
+        "69857052382ef8715224cef4",
+        "6985706349f279d47448a55f"
+      ]
+    },
+    {
+      "name": "Team Router Agent",
+      "agent_id": "698570902237a2c55706af61",
+      "role": "Bug Assignment and Routing Specialist",
+      "type": "independent"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "GitHub",
+      "source": "composio",
+      "actions": [
+        "GITHUB_GET_AN_ISSUE",
+        "GITHUB_LIST_REPOSITORY_ISSUES",
+        "GITHUB_GET_REPOSITORY_CONTENT",
+        "GITHUB_UPDATE_AN_ISSUE",
+        "GITHUB_CREATE_AN_ISSUE_COMMENT"
+      ]
+    }
+  ],
+  "workflow_stages": [
+    "Initial Triage (Severity & Impact Assessment)",
+    "Deep Dive Analysis (Root Cause Investigation)",
+    "Pattern Recognition (Historical Analysis)",
+    "Documentation Validation",
+    "Coordination & Report Generation",
+    "Team Routing & Assignment"
+  ]
+}

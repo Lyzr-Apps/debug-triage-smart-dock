@@ -1,0 +1,47 @@
+{
+  "agent_name": "Pattern Recognition Agent",
+  "agent_id": "69857052382ef8715224cef4",
+  "agent_purpose": "historical_pattern_analysis",
+  "description": "Analyzes historical bug data to identify patterns and similar issues",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Pattern Recognition Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": "2026-02-06T04:41:52.966018",
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "To provide a sample response, I need a specific query or issue to analyze. For example, if you're looking for bug pattern analysis for a specific software bug, please provide details such as symptoms, error messages, or components involved. This will allow me to demonstrate how to analyze historical bug data and identify patterns.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "raw_text": "It seems there's an issue with accessing the necessary GitHub repository for historical bug analysis. Could you please check the connection to the GitHub account or provide more details on another source or method to retrieve similar historical bugs?"
+  },
+  "test_passed": false
+}

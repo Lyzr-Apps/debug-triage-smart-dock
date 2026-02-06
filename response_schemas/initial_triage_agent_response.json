@@ -1,0 +1,47 @@
+{
+  "agent_name": "Initial Triage Agent",
+  "agent_id": "6985702436d36472c112ac07",
+  "agent_purpose": "bug_triage_initial_assessment",
+  "description": "Analyzes bug reports to categorize severity and assess user impact",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Initial Triage Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": "2026-02-06T04:41:33.484352",
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "To provide a sample response, I need a specific bug report from a GitHub issue so I can analyze it and generate the appropriate structured analysis as a response. If you have a particular issue in mind, please provide the issue number, repository owner, and repository name.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "raw_text": "The GitHub issue regarding the application crash during large file uploads has been analyzed. Here\u2019s a structured breakdown of the findings:\n\n```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"severity\": \"critical\",\n    \"impact_score\": 9,\n    \"affected_components\": [\"file_upload_module\", \"memory_management\"],\n    \"key_symptoms\": [\"application crashes\", \"OutOfMemoryError\", \"unable to upload large files\"],\n    \"user_impact_estimate\": \"Multiple users in production are affected as they cannot upload files larger than 10MB, disrupting business operations that depend on file uploads. No known workaround is available.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Initial Triage Agent\",\n    \"timestamp\": \"2023-10-10T15:34:00Z\"\n  }\n}\n```\n\nThe issue is classified as critical due to its impact on multiple users and the absence of a workaround, which severely disrupts business operations reliant on the file upload feature. The main components involved are the file upload module and memory management."
+  },
+  "test_passed": false
+}
